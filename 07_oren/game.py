@@ -46,8 +46,12 @@ def draw(screen: pygame.Surface, state: State):
     pygame.draw.line(screen, "black", (300 + state.radius, 250), (300 + state.radius, state.x), 3)
     cheeks_x = 0.5 * state.radius
     cheeks_y = 0.2 * state.radius
+    pygame.draw.circle(screen,"black", (300 + cheeks_x, 280 + cheeks_y), 0.1 * state.radius)
+    pygame.draw.circle(screen,"black", (300 - cheeks_x, 280 + cheeks_y), 0.1 * state.radius)
     pygame.draw.circle(screen, (255,state.gb,state.gb), (300 + cheeks_x, 300 + cheeks_y), 0.3 * state.radius)
     pygame.draw.circle(screen, (255,state.gb,state.gb), (300 - cheeks_x, 300 + cheeks_y), 0.3 * state.radius)
+    pygame.draw.line(screen, "black", (300, 300 - cheeks_y), (300 + 0.1*state.radius, 300 + cheeks_y), 3)
+    pygame.draw.line(screen, "black", (300 + 0.1*state.radius, 300 + cheeks_y), (300 - 0.1*state.radius, 300 + cheeks_y), 3)
     if state.clicks >= 10:
         pygame.draw.line(screen, "black", (0, 0), (600, 600), 30)
         pygame.draw.line(screen, "black", (600, 0), (0, 600), 30)
